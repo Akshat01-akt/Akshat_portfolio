@@ -92,6 +92,7 @@ const suites = [
   () => test("screenshots open, step with arrow keys and return focus", async () => {
     const p = await open("/projects/job24"); const first = p.getByRole("button", { name: "Enlarge: Home" }), d = p.getByRole("dialog");
     await first.scrollIntoViewIfNeeded(); await first.click(); await d.getByRole("heading", { name: "Home" }).waitFor();
+    await p.waitForFunction(() => document.querySelector("[role=dialog] img")?.naturalWidth > 0, null, { timeout: 8000 }); must((await d.locator("img").boundingBox()).height > 300, "phone screen too small");
     await p.keyboard.press("ArrowRight"); await d.getByRole("heading", { name: "All jobs" }).waitFor(); await p.waitForTimeout(900);
     await p.screenshot({ path: `${out}/lightbox.png` });
     await p.keyboard.press("Escape"); await d.waitFor({ state: "hidden" }); await p.waitForTimeout(300);
@@ -105,6 +106,14 @@ const suites = [
     }
     await p.goto(`${url}/projects/songzy`); must(await p.locator("header a[href=\"https://song-guessor.vercel.app/login\"]").count() === 1, "Songzy live link missing");
     await p.context().close();
+  }),
+  () => test("AI Receptionist shows its web app screens", async () => {
+    const p = await open("/projects/ai-receptionist"); const first = p.getByRole("button", { name: "Enlarge: Landing page" });
+    await first.scrollIntoViewIfNeeded(); must(await p.locator("li .browser img").count() === 8, "expected 8 screens");
+    await first.click(); const d = p.getByRole("dialog"); await d.getByRole("heading", { name: "Landing page" }).waitFor();
+    await p.waitForFunction(() => { const i = document.querySelector("[role=dialog] img"); return i?.complete && i.naturalWidth > 0; }, null, { timeout: 8000 });
+    const box = await d.locator("img").boundingBox(); must(box && box.height > 300, `screen too small: ${box?.height}`);
+    await p.screenshot({ path: `${out}/receptionist-lightbox.png` }); await p.context().close();
   }),
   () => test("certificate opens and returns focus", async () => {
     const p = await open("/education"); const b = p.getByRole("button", { name: "Enlarge the certificate" }), d = p.getByRole("dialog");

@@ -24,6 +24,9 @@ export type Screenshot = { src: string; caption: string; alt: string; width: num
 /** App screens are all cropped to the same size. The first three also form the project cover. */
 const screen = (file: string, caption: string, alt: string): Screenshot => ({ src: `/projects/${file}.webp`, caption, alt, width: 720, height: 1448 });
 
+/** Desktop screens from the web app, at their real size. Shown in a browser frame. */
+const web = (file: string, caption: string, alt: string, width = 1440, height = 900): Screenshot => ({ src: `/projects/${file}.webp`, caption, alt, width, height });
+
 export type Project = {
   slug: string;
   name: string;
@@ -256,6 +259,8 @@ export const projects: Project[] = [
       { title: "Asks before it acts", text: "Every booking or change needs explicit confirmation from the user first." },
       { title: "Answers from the clinic's knowledge", text: "A searchable knowledge base grounds replies in retrieved content to reduce hallucination." },
       { title: "Works by voice", text: "On-device speech-to-text and text-to-speech, plus web and mobile push notifications." },
+      { title: "Hands over to a person", text: "When a patient asks for someone, the chat moves to the clinic's inbox. Staff reply in the same window, then hand it back to the receptionist." },
+      { title: "A dashboard for the clinic", text: "Staff manage the calendar, services, doctors and knowledge base, and set how the receptionist talks." },
     ],
     concepts: [
       { title: "Multi-tenant isolation", text: "Clinic and tenant IDs and sensitive data are injected server-side and never exposed to the model, following least privilege." },
@@ -264,7 +269,16 @@ export const projects: Project[] = [
       { title: "Retrieval grounding", text: "Replies are built from retrieved clinic content instead of the model's memory." },
     ],
     results: [{ value: "600+", label: "automated backend tests" }],
-    screenshots: [],
+    screenshots: [
+      web("receptionist-landing", "Landing page", "AI Receptionist home page: your front desk, answering every message, with a sample chat and a calendar"),
+      web("receptionist-book", "Patient booking page", "Clinic booking page with a Talk to Maya voice button, the list of doctors and a chat box"),
+      web("receptionist-chat", "Booking by chat", "Chat where Maya proposes a skin consultation slot, asks the patient to confirm, and books it after they say yes", 1280, 720),
+      web("receptionist-calendar", "Clinic calendar", "Week calendar showing two booked skin consultations"),
+      web("receptionist-handoff", "Hand-off to staff", "Conversations inbox with a call-back request marked Needs a person"),
+      web("receptionist-knowledge", "Knowledge base", "Knowledge page listing clinic questions such as parking, payment and opening hours, each marked Ready"),
+      web("receptionist-setup", "Receptionist setup", "Settings for the receptionist's name, greeting and tone, with a booking link, QR code and a test chat"),
+      web("receptionist-staff", "Doctors and services", "Staff page listing four doctors and the services each one offers"),
+    ],
     github: "https://github.com/Akshat01-akt/appointment_chatbot",
     demo: "",
   },

@@ -6,7 +6,8 @@ import { cn } from "@/lib/utils";
 /** Real app screens when there are some, otherwise the drawn animation. Decorative: the text beside it says the same. */
 export function Cover({ project: p, full = false, className }: { project: Project; full?: boolean; className?: string }) {
   const shots = p.screenshots.slice(0, 3);
-  if (shots.length < 3) return <DemoCanvas name={p.cover} className={className} />;
+  // The phone fan only suits phone screens.
+  if (shots.length < 3 || shots[0].width > shots[0].height) return <DemoCanvas name={p.cover} className={className} />;
   return (
     <div aria-hidden className={cn("fan", full ? "fan-full" : "aspect-video", className)}>
       {/* The first screen sits in the middle, on top. */}

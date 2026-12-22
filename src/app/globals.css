@@ -287,6 +287,26 @@
     height: auto;
     border-radius: 1.05rem;
   }
+  /* A browser window for desktop screenshots. */
+  .browser {
+    overflow: hidden;
+    border-radius: 0.9rem;
+    border: 1px solid var(--border);
+    background: #0b0f22;
+    box-shadow: 0 0 0 1.5px color-mix(in oklab, var(--violet) 35%, transparent), 0 24px 44px -20px rgb(4 6 24 / 0.75);
+  }
+  .browser::before {
+    content: "";
+    display: block;
+    height: 1.4rem;
+    background: radial-gradient(circle, #ff6b6b 0.22rem, transparent 0.26rem) 0.75rem 50% / 0.95rem 100% no-repeat,
+      radial-gradient(circle, #ffc65c 0.22rem, transparent 0.26rem) 1.7rem 50% / 0.95rem 100% no-repeat,
+      radial-gradient(circle, #4fe3a0 0.22rem, transparent 0.26rem) 2.65rem 50% / 0.95rem 100% no-repeat, #161c38;
+  }
+  .browser img {
+    display: block;
+    width: 100%;
+  }
   .fan {
     position: relative;
     width: 100%;
